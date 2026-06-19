@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naxış — Fine Dining, Baku</title>
+<meta name="description" content="Naxış restaurant digital menu — modern Azerbaijani cuisine in Baku.">
+
+<!-- Fonts: Noto Serif/Sans give reliable Cyrillic + Azerbaijani Latin (ə, ğ, ş, ı, ö, ü, ç) coverage -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN: layout, spacing and responsive grid utilities -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Custom design system: tokens, typography, motif, animation -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+<header id="siteHeader" class="site-header sticky top-0 z-50">
+  <div class="header-inner h-full max-w-5xl mx-auto px-5 flex items-center justify-between">
+    <div class="brand flex items-center gap-2">
+      <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 1 L19 10 L10 19 L1 10 Z" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="10" cy="10" r="1.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Naxış</span>
+    </div>
+    <nav class="lang-switch flex items-center" id="langSwitch" role="group" aria-label="Language / Язык / Dil">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" class="lang-btn" data-lang="az" aria-pressed="false">AZ</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero px-5 py-20 md:py-28 flex flex-col items-center gap-5">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <p class="hero-eyebrow relative" data-i18n="heroEyebrow">Fine Dining · Baku</p>
+  <h1 class="hero-title relative" data-i18n="brandName">Naxış</h1>
+  <div class="lattice-divider w-40 relative" aria-hidden="true"></div>
+  <p class="hero-tagline relative" data-i18n="heroTagline">Modern Azerbaijani cuisine, shaped by the flavours of the Caucasus and the Caspian Sea.</p>
+</section>
+
+<nav class="category-nav" aria-label="Menu categories">
+  <div id="categoryNav" class="nav-track no-scrollbar max-w-5xl mx-auto px-5 py-3 flex gap-2 overflow-x-auto"></div>
+</nav>
+
+<main id="menuContainer" class="menu-container max-w-5xl mx-auto px-5 py-12 md:py-16 flex flex-col gap-16">
+  <!-- Menu sections are rendered here by script.js -->
+</main>
+
+<footer class="site-footer px-5 py-12">
+  <div class="lattice-divider w-32 mx-auto mb-6" aria-hidden="true"></div>
+  <p class="footer-brand mb-2" data-i18n="brandName">Naxış</p>
+  <p class="footer-meta" data-i18n="footerAddress">Icherisheher, Baku, Azerbaijan</p>
+  <p class="footer-meta mb-4" data-i18n="footerHours">Daily · 12:00 – 00:00</p>
+  <p class="footer-note max-w-md mx-auto" data-i18n="footerNote">Prices are listed in Azerbaijani manat (₼). Please inform your server of any allergies.</p>
+</footer>
+
+  <div class="forwhat">
+    <h1 class="forwhat_h1">BU SAYT DEMONSTRASIYA MEQSEDI ILE YARADILIB</h1>
+    <p>Bizim bacariqlarimizi gostermek ucun</p>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

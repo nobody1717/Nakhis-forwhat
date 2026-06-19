@@ -1,0 +1,289 @@
+/* =========================================================
+   Naxış — QR Menu
+   Custom styles: tokens, typography, signature lattice motif,
+   card/leader-line typesetting, motion. Layout/grid/spacing
+   utilities live in index.html via Tailwind classes.
+   ========================================================= */
+
+:root{
+  --color-ink: #15120D;
+  --color-ink-soft: #1D1812;
+  --color-parchment: #F4EBDA;
+  --color-parchment-dim: #EAE0C9;
+  --color-brass: #B8893E;
+  --color-brass-light: #D7AE6C;
+  --color-wine: #6E2A30;
+  --color-stone: #978A77;
+  --color-stone-light: #C9BFA9;
+
+  --font-display: 'Noto Serif', 'Noto Sans', serif;
+  --font-body: 'Noto Sans', sans-serif;
+
+  --header-h: 64px;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 56px); }
+
+body{
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection{ background: var(--color-brass); color: var(--color-ink); }
+
+:focus-visible{
+  outline: 2px solid var(--color-brass-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+/* ---------- Header ---------- */
+.site-header{
+  height: var(--header-h);
+  background: rgba(21,18,13,0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(184,137,62,0.22);
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+.site-header.is-scrolled{
+  box-shadow: 0 8px 24px -12px rgba(0,0,0,0.6);
+  border-bottom-color: rgba(184,137,62,0.4);
+}
+
+.brand-mark{ color: var(--color-brass); flex-shrink:0; }
+
+.brand-name{
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-parchment);
+}
+
+/* ---------- Language switch ---------- */
+.lang-switch{
+  border: 1px solid rgba(184,137,62,0.35);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-btn{
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--color-stone-light);
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: background .25s ease, color .25s ease;
+}
+.lang-btn:hover{ color: var(--color-parchment); }
+.lang-btn[aria-pressed="true"]{
+  background: var(--color-brass);
+  color: var(--color-ink);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(184,137,62,0.16), transparent 60%),
+    var(--color-ink);
+  text-align: center;
+}
+.hero-pattern{
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 2 L62 32 L32 62 L2 32 Z' fill='none' stroke='%23B8893E' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='1.6' fill='%23B8893E'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  opacity: 0.08;
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.72rem;
+  color: var(--color-brass-light);
+}
+.hero-title{
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1;
+  color: var(--color-parchment);
+  text-shadow: 0 2px 30px rgba(184,137,62,0.18);
+}
+.hero-tagline{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-stone-light);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  max-width: 34rem;
+}
+
+/* ---------- Lattice divider (signature motif) ---------- */
+.lattice-divider{
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1 L27 7 L14 13 L1 7 Z' fill='none' stroke='%23B8893E' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.55;
+}
+
+/* ---------- Category nav ---------- */
+.category-nav{
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: var(--color-ink-soft);
+  border-bottom: 1px solid rgba(184,137,62,0.18);
+}
+.nav-pill{
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-stone-light);
+  padding: 8px 16px;
+  border: 1px solid rgba(184,137,62,0.3);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.nav-pill:hover{ color: var(--color-parchment); border-color: rgba(184,137,62,0.6); }
+.nav-pill.is-active{
+  background: var(--color-brass);
+  color: var(--color-ink);
+  border-color: var(--color-brass);
+}
+
+/* ---------- Menu sections ---------- */
+.menu-container{ background: var(--color-ink); }
+
+.section-label{
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--color-parchment);
+}
+.section-rule{
+  height:1px;
+  background: linear-gradient(90deg, var(--color-brass) 0%, rgba(184,137,62,0) 70%);
+}
+
+/* ---------- Cards ---------- */
+.menu-card{
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  border: 1px solid rgba(184,137,62,0.3);
+  border-radius: 6px;
+  padding: 22px 22px 20px;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.menu-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px -18px rgba(184,137,62,0.55);
+  border-color: var(--color-brass);
+}
+
+.card-head{
+  display:flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.card-name{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+.card-leader{
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--color-stone);
+  height: 0;
+  margin-bottom: 5px;
+  min-width: 12px;
+}
+.card-price{
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-wine);
+  white-space: nowrap;
+}
+.card-desc{
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5C5345;
+}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background: var(--color-ink-soft);
+  border-top: 1px solid rgba(184,137,62,0.22);
+  text-align:center;
+}
+.footer-brand{
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  font-weight:600;
+  color: var(--color-brass-light);
+  font-size: 1.15rem;
+}
+.footer-meta{
+  color: var(--color-stone-light);
+  font-size: 0.85rem;
+}
+.footer-note{
+  color: var(--color-stone);
+  font-size: 0.75rem;
+}
+
+/* ---------- Scroll-reveal motion ---------- */
+.reveal{
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .menu-card{ transition:none; }
+}
+
+.forwhat{
+  background: color(var(--color-ink) / 0.9);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+forwhat_h1{
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--color-brass);
+  margin-bottom: 30px;
+}
